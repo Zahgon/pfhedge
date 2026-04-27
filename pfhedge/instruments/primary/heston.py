@@ -92,12 +92,12 @@ class HestonStock(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (1.0, self.theta)
+        pass
 
     @property
     def volatility(self) -> Tensor:
         """An alias for ``self.variance.sqrt()``."""
-        return self.get_buffer("variance").clamp(min=0.0).sqrt()
+        pass
 
     def simulate(
         self,
@@ -144,16 +144,7 @@ class HestonStock(BasePrimary):
         self.register_buffer("variance", output.variance)
 
     def extra_repr(self) -> str:
-        params = [
-            "kappa=" + _format_float(self.kappa),
-            "theta=" + _format_float(self.theta),
-            "sigma=" + _format_float(self.sigma),
-            "rho=" + _format_float(self.rho),
-        ]
-        if self.cost != 0.0:
-            params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation

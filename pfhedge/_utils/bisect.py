@@ -66,7 +66,7 @@ def bisect(
     if (fn(lower) > fn(upper)).all():
         # If fn is a decreasing function
         def mf(inputs: Tensor) -> Tensor:
-            return -fn(inputs)
+            pass
 
         return bisect(mf, -target, lower, upper, precision=precision, max_iter=max_iter)
 

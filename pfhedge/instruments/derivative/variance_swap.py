@@ -81,12 +81,7 @@ class VarianceSwap(BaseDerivative):
             )
 
     def extra_repr(self) -> str:
-        return ", ".join(
-            (
-                "strike=" + _format_float(self.strike),
-                "maturity=" + _format_float(self.maturity),
-            )
-        )
+        pass
 
     def payoff_fn(self) -> Tensor:
         return realized_variance(self.ul().spot, dt=self.ul().dt) - self.strike

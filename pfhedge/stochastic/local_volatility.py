@@ -27,7 +27,7 @@ class LocalVolatilityTuple(namedtuple("LocalVolatilityTuple", ["spot", "volatili
 
     @property
     def variance(self) -> Tensor:
-        return self.volatility.square()
+        pass
 
 
 def generate_local_volatility_process(

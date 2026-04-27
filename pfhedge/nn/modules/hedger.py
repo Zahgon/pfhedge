@@ -201,10 +201,10 @@ class Hedger(Module):
 
         The output represents the hedge ratio at the next time step.
         """
-        return self.model(input)
+        pass
 
     def extra_repr(self) -> str:
-        return "inputs=" + str(self.inputs)
+        pass
 
     def get_input(self, derivative: BaseDerivative, time_step: Optional[int]) -> Tensor:
         """Returns the input tensor to the model at the given time step.
@@ -243,7 +243,7 @@ class Hedger(Module):
             >>> hedger.get_input(derivative, 0)
             tensor([[[0.0800, 0.2000]]])
         """
-        return self.inputs.of(derivative=derivative).get(time_step)
+        pass
 
     def _get_hedge(
         self, derivative: BaseDerivative, hedge: Optional[List[BaseInstrument]]
@@ -390,13 +390,7 @@ class Hedger(Module):
             >>> hedger.compute_pl(derivative)
             tensor([..., ...])
         """
-        hedge = self._get_hedge(derivative, hedge)
-
-        spot = torch.stack([h.spot for h in hedge], dim=1)
-        unit = self.compute_hedge(derivative, hedge=hedge)
-        cost = [h.cost for h in hedge]
-
-        return pl(spot=spot, unit=unit, cost=cost, payoff=derivative.payoff())
+        pass
 
     def compute_pnl(
         self,
@@ -406,9 +400,7 @@ class Hedger(Module):
         init_state: Optional[Tuple[TensorOrScalar, ...]] = None,
     ) -> Tensor:
         """(deprecated) Simulates derivative and computes profit loss by :meth:`compute_pl`."""
-        # TODO(simaki): Raise DeprecationWarning later
-        derivative.simulate(n_paths=n_paths, init_state=init_state)
-        return self.compute_pl(derivative=derivative, hedge=hedge)
+        pass
 
     def compute_loss(
         self,
@@ -473,35 +465,14 @@ class Hedger(Module):
             >>> hedger.compute_loss(derivative, n_paths=10)
             tensor(...)
         """
-        with torch.set_grad_enabled(enable_grad):
-
-            def _get_loss() -> Tensor:
-                derivative.simulate(n_paths=n_paths, init_state=init_state)
-                portfolio = self.compute_portfolio(derivative, hedge=hedge)
-                return self.criterion(portfolio, derivative.payoff())
-
-            mean_loss = ensemble_mean(_get_loss, n_times=n_times)
-
-        return mean_loss
+        pass
 
     def _configure_optimizer(
         self,
         derivative: BaseDerivative,
         optimizer: Union[Optimizer, Callable[..., Optimizer]],
     ) -> Optimizer:
-        if not isinstance(optimizer, Optimizer):
-            if has_lazy(self):
-                # Run a placeholder forward to initialize lazy parameters
-                derivative.simulate(n_paths=1)
-                _ = self.compute_pl(derivative)
-            # If we use `if issubclass(optimizer, Optimizer)` here, mypy thinks that
-            # optimizer is Optimizer rather than its subclass (e.g. Adam)
-            # and complains that the required parameter default is missing.
-            if Optimizer in getattr(optimizer, "__mro__", []):
-                optimizer = optimizer(self.model.parameters())
-            else:
-                raise TypeError("optimizer is not an Optimizer type")
-        return optimizer
+        pass
 
     def fit(
         self,
@@ -589,36 +560,7 @@ class Hedger(Module):
             ...     n_epochs=1,
             ...     verbose=False)
         """
-        optimizer = self._configure_optimizer(derivative, optimizer)
-
-        def compute_loss(**kwargs: Any) -> Tensor:
-            return self.compute_loss(
-                derivative,
-                hedge=hedge,
-                n_paths=n_paths,
-                init_state=init_state,
-                **kwargs,
-            )
-
-        history = []
-        progress = tqdm(range(n_epochs), disable=not verbose, **tqdm_kwargs)
-        for _ in progress:
-            # Compute training loss and backpropagate
-            self.train()
-            optimizer.zero_grad()
-            loss = compute_loss()
-            loss.backward()
-            optimizer.step()
-
-            # Compute validation loss
-            if validation:
-                self.eval()
-                loss = compute_loss(n_times=n_times, enable_grad=False)
-                history.append(loss.item())
-
-                progress.desc = "Loss=" + _format_float(float(loss.item()))
-
-        return history if validation else None
+        pass
 
     def price(
         self,
@@ -667,10 +609,7 @@ class Hedger(Module):
         with torch.set_grad_enabled(enable_grad):
 
             def _get_price() -> Tensor:
-                derivative.simulate(n_paths=n_paths, init_state=init_state)
-                portfolio = self.compute_portfolio(derivative, hedge)
-                # Negative because selling
-                return -self.criterion.cash(portfolio, target=derivative.payoff())
+                pass
 
             mean_price = ensemble_mean(_get_price, n_times=n_times)
 

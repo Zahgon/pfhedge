@@ -59,21 +59,11 @@ class BaseDerivative(BaseInstrument):
 
     @property
     def dtype(self) -> Optional[torch.dtype]:
-        if len(list(self.underliers())) == 1:
-            return self.ul(0).dtype
-        else:
-            raise AttributeError(
-                "dtype is not well-defined for a derivative with multiple underliers"
-            )
+        pass
 
     @property
     def device(self) -> Optional[torch.device]:
-        if len(list(self.underliers())) == 1:
-            return self.ul(0).device
-        else:
-            raise AttributeError(
-                "device is not well-defined for a derivative with multiple underliers"
-            )
+        pass
 
     def simulate(
         self, n_paths: int = 1, init_state: Optional[Tuple[TensorOrScalar, ...]] = None
@@ -149,20 +139,18 @@ class BaseDerivative(BaseInstrument):
                 and returns the spot price tensor of self.
             cost (float, optional): The transaction cost rate.
         """
-        self.pricer = pricer
-        self.cost = cost
+        pass
 
     def delist(self: T) -> None:
         """Make self a delisted derivative.
 
         After this method self will be a private derivative.
         """
-        self.pricer = None
-        self.cost = 0.0
+        pass
 
     @property
     def is_listed(self) -> bool:
-        return self.pricer is not None
+        pass
 
     def add_clause(self, name: str, clause: Clause) -> None:
         """Adds a clause to the derivative.
@@ -178,23 +166,7 @@ class BaseDerivative(BaseInstrument):
             clause (callable[[BaseDerivative, torch.Tensor], torch.Tensor]):
                 The clause to add.
         """
-        if not isinstance(name, (str, bytes)):
-            raise TypeError(
-                f"clause name should be a string. Got {torch.typename(name)}"
-            )
-        elif hasattr(self, name) and name not in self._clauses:
-            raise KeyError(f"attribute '{name}' already exists")
-        elif "." in name:
-            raise KeyError(f'clause name cannot contain ".", got: {name}')
-        elif name == "":
-            raise KeyError('clause name cannot be empty string ""')
-
-        if not hasattr(self, "_clauses"):
-            raise AttributeError(
-                "cannot assign clause before BaseDerivative.__init__() call"
-            )
-
-        self._clauses[name] = clause
+        pass
 
     def named_clauses(self) -> Iterator[Tuple[str, Clause]]:
         if hasattr(self, "_clauses"):
@@ -206,21 +178,7 @@ class BaseDerivative(BaseInstrument):
             yield clause
 
     def register_underlier(self, name: str, underlier: BasePrimary) -> None:
-        if not isinstance(name, (str, bytes)):
-            raise TypeError(f"name should be a string. Got {torch.typename(name)}")
-        elif hasattr(self, name) and name not in self._underliers:
-            raise KeyError(f"attribute '{name}' already exists")
-        elif "." in name:
-            raise KeyError(f'name cannot contain ".", got: {name}')
-        elif name == "":
-            raise KeyError('name cannot be empty string ""')
-
-        if not hasattr(self, "_underliers"):
-            raise AttributeError(
-                "cannot assign underlier before BaseDerivative.__init__() call"
-            )
-
-        self._underliers[name] = underlier
+        pass
 
     def named_underliers(self) -> Iterator[Tuple[str, BasePrimary]]:
         if hasattr(self, "_underliers"):
@@ -232,10 +190,7 @@ class BaseDerivative(BaseInstrument):
             yield underlier
 
     def get_underlier(self, name: str) -> BasePrimary:
-        if "_underliers" in self.__dict__:
-            if name in self._underliers:
-                return self._underliers[name]
-        raise AttributeError(self._get_name() + " has no attribute " + name)
+        pass
 
     def __getattr__(self, name: str) -> BasePrimary:
         return self.get_underlier(name)
@@ -251,9 +206,7 @@ class BaseDerivative(BaseInstrument):
 
         See :meth:`list()` for details.
         """
-        if self.pricer is None:
-            raise ValueError("self is not listed.")
-        return self.pricer(self)
+        pass
 
     def __repr__(self) -> str:
         params_str = ""

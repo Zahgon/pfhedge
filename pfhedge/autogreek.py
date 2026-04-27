@@ -194,7 +194,7 @@ def gamma_from_delta(
     Returns:
         torch.Tensor
     """
-    return delta(pricer=fn, create_graph=create_graph, **params)
+    pass
 
 
 def vega(

@@ -25,7 +25,7 @@ class SpotVarianceTuple(namedtuple("SpotVarianceTuple", ["spot", "variance"])):
 
     @property
     def volatility(self) -> Tensor:
-        return self.variance.clamp(min=0.0).sqrt()
+        pass
 
 
 def generate_heston(

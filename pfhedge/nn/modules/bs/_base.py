@@ -38,7 +38,7 @@ class BSModuleMixin(Module):
         Returns:
             torch.Tensor
         """
-        return self.delta(*(input[..., [i]] for i in range(input.size(-1))))
+        pass
 
     @no_type_check
     def price(self, *args, **kwargs) -> Tensor:
@@ -90,7 +90,7 @@ class BSModuleMixin(Module):
         Returns:
             list
         """
-        return list(signature(self.delta).parameters.keys())
+        pass
 
 
 def acquire_params_from_derivative_0(

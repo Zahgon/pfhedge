@@ -122,10 +122,10 @@ class EntropicRiskMeasure(HedgeLoss):
         self.a = a
 
     def extra_repr(self) -> str:
-        return "a=" + _format_float(self.a) if self.a != 1 else ""
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return entropic_risk_measure(input - target, a=self.a)
+        pass
 
     def cash(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
         return -self(input - target)
@@ -174,10 +174,10 @@ class EntropicLoss(HedgeLoss):
         self.a = a
 
     def extra_repr(self) -> str:
-        return "a=" + _format_float(self.a) if self.a != 1 else ""
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return -exp_utility(input - target, a=self.a).mean(0)
+        pass
 
     def cash(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
         return -(-exp_utility(input - target, a=self.a).mean(0)).log() / self.a
@@ -238,10 +238,10 @@ class IsoelasticLoss(HedgeLoss):
         self.a = a
 
     def extra_repr(self) -> str:
-        return "a=" + _format_float(self.a) if self.a != 1 else ""
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return -isoelastic_utility(input - target, a=self.a).mean(0)
+        pass
 
 
 class ExpectedShortfall(HedgeLoss):
@@ -279,10 +279,10 @@ class ExpectedShortfall(HedgeLoss):
         self.p = p
 
     def extra_repr(self) -> str:
-        return str(self.p)
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return expected_shortfall(input - target, p=self.p, dim=0)
+        pass
 
     def cash(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
         return -self(input - target)
@@ -333,10 +333,10 @@ class QuadraticCVaR(HedgeLoss):
         self.lam = lam
 
     def extra_repr(self) -> str:
-        return str(self.lam)
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return quadratic_cvar(input - target, lam=self.lam, dim=0)
+        pass
 
     def cash(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
         return -self(input - target)
@@ -380,8 +380,7 @@ class OCE(HedgeLoss):
         self.w = Parameter(torch.tensor(0.0))
 
     def extra_repr(self) -> str:
-        w = float(self.w.item())
-        return self.utility.__name__ + ", w=" + _format_float(w)
+        pass
 
     def forward(self, input: Tensor, target: TensorOrScalar = 0.0) -> Tensor:
-        return self.w - self.utility(input - target + self.w).mean(0)
+        pass

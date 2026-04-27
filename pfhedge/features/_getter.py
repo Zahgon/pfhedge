@@ -27,7 +27,7 @@ class FeatureFactory:
             name (str): name of the feature.
             cls (type(Feature)): feature class to be registered.
         """
-        self._features[name] = cls
+        pass
 
     def named_features(self) -> Iterator[Tuple[str, Type[Feature]]]:
         """Returns an iterator over feature classes, yielding both the
@@ -111,7 +111,7 @@ def get_feature(feature: Union[str, Feature], **kwargs: Any) -> Feature:
 
 
 def list_feature_dict() -> dict:
-    return dict(FeatureFactory().named_features())
+    pass
 
 
 def list_feature_names() -> list:

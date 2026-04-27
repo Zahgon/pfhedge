@@ -116,10 +116,10 @@ class ModuleOutput(Feature, Module):
         self.inputs = FeatureList(inputs)
 
     def extra_repr(self) -> str:
-        return "inputs=" + str(self.inputs)
+        pass
 
     def forward(self, input: Tensor) -> Tensor:
-        return self.module(input)
+        pass
 
     def get(self, time_step: Optional[int]) -> Tensor:
         return self(self.inputs.get(time_step))

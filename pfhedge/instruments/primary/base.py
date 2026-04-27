@@ -53,7 +53,7 @@ class BasePrimary(BaseInstrument):
     @property
     def default_init_state(self) -> Tuple[TensorOrScalar, ...]:
         """Returns the default initial state of simulation."""
-        return ()
+        pass
 
     # TODO(simaki): Remove @no_type_check once BrownianStock and HestonStock get
     #   unified signatures.
@@ -132,8 +132,7 @@ class BasePrimary(BaseInstrument):
         Yields:
             torch.Tensor: module buffer
         """
-        for _, buffer in self.named_buffers():
-            yield buffer
+        pass
 
     def get_buffer(self, name: str) -> Tensor:
         """Returns the buffer given by target if it exists, otherwise throws an error.
@@ -154,19 +153,11 @@ class BasePrimary(BaseInstrument):
 
     @property
     def spot(self) -> Tensor:
-        name = "spot"
-        if "_buffers" in self.__dict__:
-            _buffers = self.__dict__["_buffers"]
-            if name in _buffers:
-                return _buffers[name]
-        raise AttributeError(
-            f"'{self._get_name()}' object has no attribute '{name}'. "
-            "Asset may not be simulated."
-        )
+        pass
 
     @property
     def is_listed(self) -> bool:
-        return True
+        pass
 
     def to(self: T, *args: Any, **kwargs: Any) -> T:
         device, dtype, *_ = self._parse_to(*args, **kwargs)

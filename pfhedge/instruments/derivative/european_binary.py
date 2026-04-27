@@ -91,12 +91,7 @@ class EuropeanBinaryOption(BaseDerivative, OptionMixin):
             )
 
     def extra_repr(self) -> str:
-        params = []
-        if not self.call:
-            params.append("call=" + str(self.call))
-        params.append("strike=" + _format_float(self.strike))
-        params.append("maturity=" + _format_float(self.maturity))
-        return ", ".join(params)
+        pass
 
     def payoff_fn(self) -> Tensor:
         return european_binary_payoff(

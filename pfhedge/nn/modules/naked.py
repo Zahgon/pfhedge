@@ -32,4 +32,4 @@ class Naked(Module):
         self.out_features = out_features
 
     def forward(self, input: Tensor) -> Tensor:
-        return input.new_zeros(input.size()[:-1] + (self.out_features,))
+        pass

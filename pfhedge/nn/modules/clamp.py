@@ -73,7 +73,7 @@ class LeakyClamp(Module):
         self.inverted_output = inverted_output
 
     def extra_repr(self) -> str:
-        return "clamped_slope=" + _format_float(self.clamped_slope)
+        pass
 
     def forward(
         self, input: Tensor, min: Optional[Tensor] = None, max: Optional[Tensor] = None
@@ -88,7 +88,7 @@ class LeakyClamp(Module):
         Returns:
             torch.Tensor
         """
-        return leaky_clamp(input, min=min, max=max, clamped_slope=self.clamped_slope)
+        pass
 
 
 class Clamp(Module):
@@ -169,4 +169,4 @@ class Clamp(Module):
         Returns:
             torch.Tensor
         """
-        return clamp(input, min=min, max=max)
+        pass

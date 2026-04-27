@@ -82,7 +82,7 @@ class BrownianStock(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (1.0,)
+        pass
 
     @property
     def volatility(self) -> Tensor:
@@ -90,7 +90,7 @@ class BrownianStock(BasePrimary):
 
         It is a tensor filled with ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma)
+        pass
 
     @property
     def variance(self) -> Tensor:
@@ -98,7 +98,7 @@ class BrownianStock(BasePrimary):
 
         It is a tensor filled with the square of ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma ** 2)
+        pass
 
     def simulate(
         self,
@@ -149,13 +149,7 @@ class BrownianStock(BasePrimary):
         self.register_buffer("spot", spot)
 
     def extra_repr(self) -> str:
-        params = ["sigma=" + _format_float(self.sigma)]
-        if self.mu != 0.0:
-            params.append("mu=" + _format_float(self.mu))
-        if self.cost != 0.0:
-            params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation

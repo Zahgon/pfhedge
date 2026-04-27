@@ -92,7 +92,7 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.device("cpu"))
+        pass
 
     def cuda(self: T, device: Optional[int] = None) -> T:
         """Moves all buffers of this instrument and its underlier to the GPU.
@@ -107,7 +107,7 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.device(f"cuda:{device}" if device is not None else "cuda"))
+        pass
 
     def double(self: T) -> T:
         """Casts all floating point parameters and buffers to
@@ -119,7 +119,7 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.float64)
+        pass
 
     def float(self: T) -> T:
         """Casts all floating point parameters and buffers to
@@ -131,7 +131,7 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.float32)
+        pass
 
     def half(self: T) -> T:
         """Casts all floating point parameters and buffers to
@@ -143,19 +143,19 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.float16)
+        pass
 
     def float64(self: T) -> T:
         """Alias for :meth:`double()`."""
-        return self.double()
+        pass
 
     def float32(self: T) -> T:
         """Alias for :meth:`float()`."""
-        return self.float()
+        pass
 
     def float16(self: T) -> T:
         """Alias for :meth:`half()`."""
-        return self.half()
+        pass
 
     def bfloat16(self: T) -> T:
         """Casts all floating point parameters and buffers to
@@ -167,7 +167,7 @@ class BaseInstrument(ABC):
         Returns:
             self
         """
-        return self.to(torch.bfloat16)
+        pass
 
     def extra_repr(self) -> str:
         """Set the extra representation of the instrument.
@@ -176,7 +176,7 @@ class BaseInstrument(ABC):
         you should re-implement this method in your own instruments.
         Both single-line and multi-line strings are acceptable.
         """
-        return ""
+        pass
 
     def _get_name(self) -> str:
         return self.__class__.__name__
@@ -188,23 +188,7 @@ class BaseInstrument(ABC):
         # ``dinfo`` will not have the information of it.
         # Implementation here refers to the function _str_intern in
         # pytorch/_tensor_str.py.
-        dinfo = []
-
-        dtype = getattr(self, "dtype", None)
-        if dtype is not None:
-            if dtype != torch.get_default_dtype():
-                dinfo.append("dtype=" + str(dtype))
-
-        # A general logic here is we only print device when it doesn't match
-        # the device specified in default tensor type.
-        device = getattr(self, "device", None)
-        if device is not None:
-            if device.type != torch._C._get_default_device() or (
-                device.type == "cuda" and torch.cuda.current_device() != device.index
-            ):
-                dinfo.append("device='" + str(device) + "'")
-
-        return dinfo
+        pass
 
 
 class Instrument(BaseInstrument):

@@ -74,12 +74,7 @@ class EuropeanForwardStartOption(BaseDerivative):
         self.start = start
 
     def extra_repr(self) -> str:
-        params = [
-            "strike=" + _format_float(self.strike),
-            "maturity=" + _format_float(self.maturity),
-            "start=" + _format_float(self.start),
-        ]
-        return ", ".join(params)
+        pass
 
     def _start_index(self) -> int:
         return floor(self.start / self.ul().dt)

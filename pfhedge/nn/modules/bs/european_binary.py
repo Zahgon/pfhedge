@@ -96,19 +96,13 @@ class BSEuropeanBinaryOption(BSModuleMixin):
             >>> m
             BSEuropeanBinaryOption(strike=1.1000)
         """
-        return cls(
-            call=derivative.call, strike=derivative.strike, derivative=derivative
-        )
+        pass
 
     def extra_repr(self) -> str:
-        params = []
-        if not self.call:
-            params.append("call=" + str(self.call))
-        params.append("strike=" + _format_float(self.strike))
-        return ", ".join(params)
+        pass
 
     def inputs(self) -> List[str]:
-        return ["log_moneyness", "time_to_maturity", "volatility"]
+        pass
 
     def price(
         self,
@@ -341,20 +335,7 @@ class BSEuropeanBinaryOption(BSModuleMixin):
             args are not optional if it doesn't accept derivative in this initialization.
             price seems optional in typing, but it isn't. It is set for the compatibility to the previous versions.
         """
-        (log_moneyness, time_to_maturity) = acquire_params_from_derivative_0(
-            self.derivative, log_moneyness, time_to_maturity
-        )
-        if price is None:
-            raise ValueError(
-                "price is required in this method. None is set only for compatibility to the previous versions."
-            )
-        return find_implied_volatility(
-            self.price,
-            price=price,
-            log_moneyness=log_moneyness,
-            time_to_maturity=time_to_maturity,
-            precision=precision,
-        )
+        pass
 
 
 factory = BlackScholesModuleFactory()

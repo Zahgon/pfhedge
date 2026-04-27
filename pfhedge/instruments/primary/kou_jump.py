@@ -112,7 +112,7 @@ class KouJumpStock(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (1.0,)
+        pass
 
     @property
     def volatility(self) -> Tensor:
@@ -120,7 +120,7 @@ class KouJumpStock(BasePrimary):
 
         It is a tensor filled with ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma)
+        pass
 
     @property
     def variance(self) -> Tensor:
@@ -128,7 +128,7 @@ class KouJumpStock(BasePrimary):
 
         It is a tensor filled with the square of ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma ** 2)
+        pass
 
     def simulate(
         self,
@@ -176,15 +176,7 @@ class KouJumpStock(BasePrimary):
         self.register_buffer("spot", spot)
 
     def extra_repr(self) -> str:
-        params = ["sigma=" + _format_float(self.sigma)]
-        params.append("mu=" + _format_float(self.mu))
-        params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        params.append("jump_per_year=" + _format_float(self.jump_per_year))
-        params.append("jump_mean_up=" + _format_float(self.jump_mean_up))
-        params.append("jump_mean_down=" + _format_float(self.jump_mean_down))
-        params.append("jump_up_prob=" + _format_float(self.jump_up_prob))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation

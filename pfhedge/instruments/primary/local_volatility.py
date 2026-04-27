@@ -66,7 +66,7 @@ class LocalVolatilityStock(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (1.0,)
+        pass
 
     @property
     def variance(self) -> Tensor:
@@ -74,7 +74,7 @@ class LocalVolatilityStock(BasePrimary):
 
         It is a tensor filled with the square of ``self.sigma``.
         """
-        return self.volatility.square()
+        pass
 
     def simulate(
         self,
@@ -135,11 +135,7 @@ class LocalVolatilityStock(BasePrimary):
         self.register_buffer("volatility", output.volatility)
 
     def extra_repr(self) -> str:
-        params = []
-        if self.cost != 0.0:
-            params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation

@@ -360,7 +360,7 @@ def quadratic_cvar(input: Tensor, lam: float, dim: Optional[int] = None) -> Tens
     input = input - base
 
     def fn_target(omega: Tensor) -> Tensor:
-        return fn.relu(-omega - input).mean(dim=dim, keepdim=True)
+        pass
 
     lower = torch.amin(-input, dim=dim, keepdim=True) - 1e-8
     upper = torch.amax(-input, dim=dim, keepdim=True) + 1e-8
@@ -583,13 +583,7 @@ def terminal_value(
     deduct_first_cost: bool = True,
 ) -> Tensor:
     """Alias for :func:`pfhedge.nn.functional.pl`."""
-    return pl(
-        spot=spot,
-        unit=unit,
-        cost=cost,
-        payoff=payoff,
-        deduct_first_cost=deduct_first_cost,
-    )
+    pass
 
 
 def ncdf(input: Tensor) -> Tensor:
@@ -1147,20 +1141,7 @@ def bs_american_binary_gamma(
 
     See :func:`pfhedge.nn.BSAmericanBinaryOption.gamma` for details.
     """
-    s, t, v = broadcast_all(log_moneyness, time_to_maturity, volatility)
-    spot = s.exp() * strike
-
-    d1_tensor = d1(s, t, v)
-    d2_tensor = d2(s, t, v)
-    w = v * t.sqrt()
-
-    p = (
-        -npdf(d2_tensor).div(spot.square() * w)
-        - d2_tensor * npdf(d2_tensor).div(spot.square() * w.square())
-        + npdf(d1_tensor).div(spot * strike * w)
-        - d1_tensor * npdf(d1_tensor).div(spot * strike * w.square())
-    )
-    return p.where(max_log_moneyness < 0, torch.zeros_like(p))
+    pass
 
 
 def bs_american_binary_vega(
@@ -1174,17 +1155,7 @@ def bs_american_binary_vega(
 
     See :func:`pfhedge.nn.BSAmericanBinaryOption.vega` for details.
     """
-    gamma = bs_american_binary_gamma(
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
-    spot = log_moneyness.exp() * strike
-    return _bs_vega_gamma_relation(
-        gamma, spot=spot, time_to_maturity=time_to_maturity, volatility=volatility
-    )
+    pass
 
 
 def bs_american_binary_theta(
@@ -1198,15 +1169,7 @@ def bs_american_binary_theta(
 
     See :func:`pfhedge.nn.BSAmericanBinaryOption.theta` for details.
     """
-    gamma = bs_american_binary_gamma(
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
-    spot = log_moneyness.exp() * strike
-    return _bs_theta_gamma_relation(gamma, spot=spot, volatility=volatility)
+    pass
 
 
 def bs_lookback_price(
@@ -1257,15 +1220,7 @@ def bs_lookback_delta(
 
     See :func:`pfhedge.nn.BSLookbackOption.delta` for details.
     """
-    # TODO(simaki): Calculate analytically
-    return autogreek.delta(
-        bs_lookback_price,
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
+    pass
 
 
 def bs_lookback_gamma(
@@ -1279,15 +1234,7 @@ def bs_lookback_gamma(
 
     See :func:`pfhedge.nn.BSLookbackOption.gamma` for details.
     """
-    # TODO(simaki): Calculate analytically
-    return autogreek.gamma(
-        bs_lookback_price,
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
+    pass
 
 
 def bs_lookback_vega(
@@ -1301,17 +1248,7 @@ def bs_lookback_vega(
 
     See :func:`pfhedge.nn.BSLookbackOption.vega` for details.
     """
-    gamma = bs_lookback_gamma(
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
-    spot = log_moneyness.exp() * strike
-    return _bs_vega_gamma_relation(
-        gamma, spot=spot, time_to_maturity=time_to_maturity, volatility=volatility
-    )
+    pass
 
 
 def bs_lookback_theta(
@@ -1325,15 +1262,7 @@ def bs_lookback_theta(
 
     See :func:`pfhedge.nn.BSLookbackOption.theta` for details.
     """
-    gamma = bs_lookback_gamma(
-        log_moneyness=log_moneyness,
-        max_log_moneyness=max_log_moneyness,
-        time_to_maturity=time_to_maturity,
-        volatility=volatility,
-        strike=strike,
-    )
-    spot = log_moneyness.exp() * strike
-    return _bs_theta_gamma_relation(gamma, spot=spot, volatility=volatility)
+    pass
 
 
 def box_muller(

@@ -44,7 +44,7 @@ class BlackScholesModuleFactory:
         return self._modules[name]
 
     def get_class_from_derivative(self, derivative: Derivative) -> Type[Module]:
-        return self.get_class(derivative.__class__.__name__).from_derivative(derivative)  # type: ignore
+        pass
 
 
 class BlackScholes(Module):

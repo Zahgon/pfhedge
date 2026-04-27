@@ -75,7 +75,7 @@ class VasicekRate(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (self.theta,)
+        pass
 
     def simulate(
         self,
@@ -101,15 +101,7 @@ class VasicekRate(BasePrimary):
         self.register_buffer("spot", spot)
 
     def extra_repr(self) -> str:
-        params = [
-            "kappa=" + _format_float(self.kappa),
-            "theta=" + _format_float(self.theta),
-            "sigma=" + _format_float(self.sigma),
-        ]
-        if self.cost != 0.0:
-            params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation

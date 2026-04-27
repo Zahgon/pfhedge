@@ -9,10 +9,7 @@ from pfhedge.nn.functional import box_muller
 
 
 def _get_numel(size: Tuple[int, ...]) -> int:
-    out = 1
-    for dim in size:
-        out *= dim
-    return out
+    pass
 
 
 class RandnSobolBoxMuller:
@@ -50,7 +47,4 @@ class RandnSobolBoxMuller:
         dtype: Optional[torch.dtype] = None,
         device: Optional[torch.device] = None,
     ) -> Tensor:
-        engine = SobolEngine(2, scramble=self.scramble, seed=self.seed)
-        rand = engine.draw(n // 2 + 1).to(dtype=dtype, device=device)
-        z0, z1 = box_muller(rand[:, 0], rand[:, 1])
-        return torch.cat((z0, z1), dim=0)[:n]
+        pass

@@ -102,7 +102,7 @@ class MertonJumpStock(BasePrimary):
 
     @property
     def default_init_state(self) -> Tuple[float, ...]:
-        return (1.0,)
+        pass
 
     @property
     def volatility(self) -> Tensor:
@@ -110,7 +110,7 @@ class MertonJumpStock(BasePrimary):
 
         It is a tensor filled with ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma)
+        pass
 
     @property
     def variance(self) -> Tensor:
@@ -118,7 +118,7 @@ class MertonJumpStock(BasePrimary):
 
         It is a tensor filled with the square of ``self.sigma``.
         """
-        return torch.full_like(self.get_buffer("spot"), self.sigma ** 2)
+        pass
 
     def simulate(
         self,
@@ -166,17 +166,7 @@ class MertonJumpStock(BasePrimary):
         self.register_buffer("spot", output)
 
     def extra_repr(self) -> str:
-        params = [
-            "mu=" + _format_float(self.mu),
-            "sigma=" + _format_float(self.sigma),
-            "jump_per_year=" + _format_float(self.jump_per_year),
-            "jump_mean=" + _format_float(self.jump_mean),
-            "jump_std=" + _format_float(self.jump_std),
-        ]
-        if self.cost != 0.0:
-            params.append("cost=" + _format_float(self.cost))
-        params.append("dt=" + _format_float(self.dt))
-        return ", ".join(params)
+        pass
 
 
 # Assign docstrings so they appear in Sphinx documentation
